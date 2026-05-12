@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>湯香陽春麵物價觀察站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/stylesheets/style.css">
+  <script defer src="/javascripts/main.js"></script>
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+  <main class="shell">
+    <section class="hero card">
+      <div class="hero-copy">
+        <p class="eyebrow">陽春麵主題物價紀錄</p>
+        <h1>湯香陽春麵物價觀察站</h1>
+        <p class="lead">記錄日期、商品名稱、商品價格，快速整理陽春麵與周邊食材的價格變化。</p>
+        <div class="chips">
+          <span>簡易新增</span>
+          <span>表格查詢</span>
+          <span>關鍵字篩選</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <section class="card panel">
+        <div class="panel-head">
+          <h2>輸入資料</h2>
+          <p>請填入日期、商品名稱、商品價格。</p>
+        </div>
+        <form id="recordForm" class="form-grid">
+          <label>
+            <span>日期</span>
+            <input type="date" name="recordDate" required>
+          </label>
+          <label>
+            <span>商品名稱</span>
+            <input type="text" name="productName" placeholder="例如：陽春麵、豬油、蔥花" required>
+          </label>
+          <label>
+            <span>商品價格</span>
+            <input type="number" name="productPrice" min="0" step="0.01" placeholder="例如：45" required>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="primary-btn">新增紀錄</button>
+            <button type="button" id="resetBtn" class="ghost-btn">清除欄位</button>
+          </div>
+        </form>
+        <p id="formMessage" class="message"></p>
+      </section>
+
+      <section class="card panel">
+        <div class="panel-head">
+          <h2>簡易查詢</h2>
+          <p>可直接看表格，也能用文字或日期縮小範圍。</p>
+        </div>
+        <form id="searchForm" class="search-grid">
+          <label>
+            <span>關鍵字</span>
+            <input type="text" name="keyword" placeholder="搜尋日期或商品名稱">
+          </label>
+          <label>
+            <span>起始日期</span>
+            <input type="date" name="startDate">
+          </label>
+          <label>
+            <span>結束日期</span>
+            <input type="date" name="endDate">
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="primary-btn">搜尋</button>
+            <button type="button" id="clearSearchBtn" class="ghost-btn">顯示全部</button>
+          </div>
+        </form>
+      </section>
+    </section>
+
+    <section class="card panel table-panel">
+      <div class="panel-head">
+        <h2>物價變化表</h2>
+        <p>以表格呈現價格紀錄，方便比對不同日期的變化。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>商品名稱</th>
+              <th>商品價格</th>
+            </tr>
+          </thead>
+          <tbody id="recordsBody"></tbody>
+        </table>
+      </div>
+      <div id="emptyState" class="empty-state">目前沒有資料，先新增一筆陽春麵價格紀錄吧。</div>
+    </section>
+  </main>
+</body>
+</html>
